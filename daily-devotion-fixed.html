@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Daily Devotion">
+<title>Daily Devotion</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* Purdue Boilermakers defaults: Black #1A1A1A, Old Gold #CFB991, accent #B89A5A */
+:root {
+  --c-bg:#1A1A1A; --c-header-bg:#111111; --c-header-title:#CFB991; --c-header-sub:#CFB991;
+  --c-month-label:#CFB991; --c-nav-btn:#CFB991; --c-day-header:#CFB991; --c-day-num:#F0EAD6;
+  --c-today-border:#CFB991; --c-future-num:#7A7060; --c-past-num:#454035; --c-red-x:#C0392B;
+  --c-footer-text:#8A7D6A; --c-modal-bg:#222222; --c-modal-banner-bg:#111111;
+  --c-modal-dow:#CFB991; --c-modal-date:#F0EAD6; --c-modal-ornament:#CFB991;
+  --c-verse-label:#CFB991; --c-verse-ref:#F0EAD6; --c-verse-text:#E8DFC8;
+  --c-verse-box-bg:#181818; --c-fit-label:#CFB991; --c-fit-number:#F0EAD6;
+  --c-fit-type:#8A7D6A; --c-fit-card-bg:#181818; --c-reflection:#8A7D6A;
+  --c-close-btn:#F0EAD6; --c-close-border:#CFB991;
+  --c-set-bg:#1A1A1A; --c-set-title:#F0EAD6; --c-set-label:#8A7D6A; --c-set-section:#CFB991;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Lato',sans-serif;background:var(--c-bg);color:var(--c-day-num);min-height:100vh;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+.app{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+
+/* HEADER */
+.hdr{padding:52px 20px 16px;text-align:center;border-bottom:1px solid rgba(207,185,145,.25);background:var(--c-header-bg);position:relative}
+.hdr-cross{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--c-header-sub);margin-bottom:6px;font-weight:300}
+.hdr h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;color:var(--c-header-title);letter-spacing:1px}
+.hdr-year{font-size:12px;color:var(--c-header-sub);margin-top:4px;letter-spacing:2px}
+.gear-btn{position:absolute;top:54px;right:16px;width:38px;height:38px;background:rgba(207,185,145,.1);border:1px solid rgba(207,185,145,.35);border-radius:50%;color:var(--c-nav-btn);font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .4s}
+.gear-btn:active{background:rgba(207,185,145,.25)}
+.gear-btn.open{transform:rotate(90deg)}
+
+/* MONTH NAV */
+.mnav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px 6px}
+.nbtn{background:none;border:1px solid rgba(207,185,145,.3);color:var(--c-nav-btn);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nbtn:active{background:rgba(207,185,145,.15)}
+.mlabel{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--c-month-label)}
+
+/* CALENDAR */
+.cal-wrap{padding:0 14px 12px;flex:1}
+.dhdrs{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:4px}
+.dhdr{text-align:center;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--c-day-header);padding:6px 0;text-transform:uppercase}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:15px;color:var(--c-day-num);cursor:pointer;position:relative;border:1px solid transparent;background:rgba(255,255,255,.03);-webkit-user-select:none;user-select:none;transition:transform .1s}
+.dc:active{transform:scale(.92)}
+.dc.empty{background:none;cursor:default;border:none}
+.dc.today{border-color:var(--c-today-border);background:rgba(207,185,145,.12);font-weight:700;color:var(--c-today-border)}
+.dc.future{color:var(--c-future-num)}
+.dc.past{color:var(--c-past-num)}
+/* X mark for past days AND done days */
+.dc.xed::after,.dc.past::after{content:'';position:absolute;inset:5px;background:linear-gradient(135deg,transparent 42%,var(--c-red-x) 42%,var(--c-red-x) 58%,transparent 58%),linear-gradient(45deg,transparent 42%,var(--c-red-x) 42%,var(--c-red-x) 58%,transparent 58%);opacity:.65;pointer-events:none;border-radius:4px}
+/* Done days get a slightly brighter X to distinguish */
+.dc.xed::after{opacity:.85}
+
+/* FOOTER */
+.footer{padding:10px 24px;text-align:center;border-top:1px solid rgba(207,185,145,.1)}
+.fq{font-size:11px;color:var(--c-footer-text);font-style:italic;line-height:1.6}
+
+/* ====== CONFETTI CANVAS ====== */
+#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:9999;display:none}
+
+/* ====== SETTINGS ====== */
+.sov{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:300;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.sov.on{opacity:1;pointer-events:all}
+.ssheet{background:var(--c-set-bg);border-radius:24px 24px 0 0;width:100%;max-width:430px;border-top:1px solid rgba(207,185,145,.3);transform:translateY(100%);transition:transform .3s cubic-bezier(.25,.46,.45,.94);max-height:88vh;overflow-y:auto;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.sov.on .ssheet{transform:translateY(0)}
+.shandle{width:40px;height:4px;background:rgba(207,185,145,.3);border-radius:2px;margin:12px auto 0}
+.shdr{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;border-bottom:1px solid rgba(207,185,145,.15)}
+.stitle{font-family:'Playfair Display',serif;font-size:20px;color:var(--c-set-title)}
+.sxbtn{background:none;border:1px solid rgba(207,185,145,.3);color:var(--c-nav-btn);width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sbody{padding:16px 20px}
+.ssec{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--c-set-section);font-weight:700;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(207,185,145,.15)}
+.ssec:first-child{margin-top:0}
+.trow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.tlabel{font-size:15px;color:var(--c-set-label)}
+.tsub{font-size:11px;color:rgba(138,125,106,.7);margin-top:2px}
+.iotog{position:relative;width:50px;height:28px;flex-shrink:0}
+.iotog input{opacity:0;width:0;height:0}
+.iotrk{position:absolute;inset:0;border-radius:14px;background:rgba(255,255,255,.15);transition:background .25s;cursor:pointer}
+.iotog input:checked+.iotrk{background:#CFB991}
+.iotrk::after{content:'';position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .25s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.iotog input:checked+.iotrk::after{transform:translateX(22px)}
+.crow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.clabel{font-size:14px;color:var(--c-set-label);flex:1;padding-right:8px}
+.cswatch{position:relative;width:36px;height:36px;border-radius:8px;border:2px solid rgba(207,185,145,.4);overflow:hidden;cursor:pointer;flex-shrink:0}
+.cswatch input[type=color]{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);border:none;cursor:pointer;padding:0}
+.resetbtn{display:block;width:100%;margin-top:22px;padding:13px;background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.4);border-radius:12px;color:#E87878;font-family:'Lato',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.resetbtn:active{background:rgba(192,57,43,.25)}
+
+/* ====== DAY MODAL ====== */
+.mov{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.mov.on{opacity:1;pointer-events:all}
+.msheet{background:var(--c-modal-bg);border-radius:24px 24px 0 0;width:100%;max-width:430px;padding-bottom:calc(32px + env(safe-area-inset-bottom));border-top:1px solid rgba(207,185,145,.3);transform:translateY(100%);transition:transform .3s cubic-bezier(.25,.46,.45,.94);max-height:90vh;overflow-y:auto}
+.mov.on .msheet{transform:translateY(0)}
+.mhandle{width:40px;height:4px;background:rgba(207,185,145,.3);border-radius:2px;margin:12px auto 0}
+.mbanner{background:var(--c-modal-banner-bg);padding:18px 24px 16px;border-bottom:1px solid rgba(207,185,145,.2);text-align:center}
+.mdow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--c-modal-dow);margin-bottom:4px;font-weight:300}
+.mdate{font-family:'Playfair Display',serif;font-size:28px;font-weight:600;color:var(--c-modal-date);line-height:1}
+.morn{color:var(--c-modal-ornament);font-size:14px;letter-spacing:8px;margin-top:6px;opacity:.6}
+.mbody{padding:22px 22px 0}
+.vlabel{text-align:center;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--c-verse-label);margin-bottom:10px;font-weight:700}
+.vref{text-align:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--c-verse-ref);margin-bottom:12px}
+.vtextbox{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;line-height:1.8;color:var(--c-verse-text);text-align:center;padding:14px 18px;border:1px solid rgba(207,185,145,.2);border-radius:12px;background:var(--c-verse-box-bg);position:relative;overflow:hidden;transition:max-height .4s ease,opacity .3s,padding .3s,margin .3s;max-height:400px}
+.vtextbox::before{content:'\201C';font-size:56px;color:#CFB991;opacity:.2;position:absolute;top:-6px;left:6px;font-family:'Playfair Display',serif;line-height:1}
+.vtextbox.hide{max-height:0!important;opacity:0;padding-top:0;padding-bottom:0;border-color:transparent;margin-bottom:0}
+.fitsec{margin-top:18px;padding-top:18px;border-top:1px solid rgba(207,185,145,.15)}
+.fitlabel{text-align:center;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--c-fit-label);margin-bottom:12px;font-weight:700}
+.fitgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fitcard{background:var(--c-fit-card-bg);border:1px solid rgba(207,185,145,.2);border-radius:14px;padding:14px 10px;text-align:center}
+.ficon{font-size:20px;margin-bottom:5px;display:block}
+.fnum{font-family:'Playfair Display',serif;font-size:34px;font-weight:600;color:var(--c-fit-number);line-height:1;display:block}
+.ftype{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--c-fit-type);margin-top:4px;display:block;font-weight:700}
+.rtext{margin-top:16px;font-size:13px;color:var(--c-reflection);text-align:center;line-height:1.6;font-style:italic}
+
+/* DONE BUTTON */
+.donebtn{display:block;width:calc(100% - 44px);margin:16px 22px 6px;padding:15px;background:#2E7D32;border:2px solid #43A047;border-radius:14px;color:#fff;font-family:'Lato',sans-serif;font-size:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .1s;position:relative;overflow:hidden}
+.donebtn:active{background:#1B5E20;transform:scale(.97)}
+.donebtn.completed{background:#1B5E20;border-color:#2E7D32;color:#A5D6A7}
+
+/* CLOSE BUTTON */
+.closebtn{display:block;width:calc(100% - 44px);margin:8px 22px 0;padding:13px;background:rgba(207,185,145,.1);border:1px solid var(--c-close-border);border-radius:12px;color:var(--c-close-btn);font-family:'Lato',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.closebtn:active{background:rgba(207,185,145,.25)}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="app">
+  <div class="hdr">
+    <div class="hdr-cross">&#10013; &nbsp; BOILER UP &nbsp; &#10013;</div>
+    <h1>Daily Devotion</h1>
+    <div class="hdr-year" id="hdr-year"></div>
+    <button class="gear-btn" id="gear-btn">&#9881;</button>
+  </div>
+  <div class="mnav">
+    <button class="nbtn" id="prev-btn">&#8249;</button>
+    <span class="mlabel" id="month-label"></span>
+    <button class="nbtn" id="next-btn">&#8250;</button>
+  </div>
+  <div class="cal-wrap">
+    <div class="dhdrs">
+      <div class="dhdr">Su</div><div class="dhdr">Mo</div><div class="dhdr">Tu</div>
+      <div class="dhdr">We</div><div class="dhdr">Th</div><div class="dhdr">Fr</div><div class="dhdr">Sa</div>
+    </div>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+  <div class="footer"><div class="fq">&ldquo;Your word is a lamp to my feet and a light to my path.&rdquo; &mdash; Psalm 119:105</div></div>
+</div>
+
+<!-- Day Modal -->
+<div class="mov" id="mov">
+  <div class="msheet">
+    <div class="mhandle"></div>
+    <div class="mbanner">
+      <div class="mdow" id="mdow"></div>
+      <div class="mdate" id="mdate"></div>
+      <div class="morn">&#8213; &nbsp; &#10013; &nbsp; &#8213;</div>
+    </div>
+    <div class="mbody">
+      <div class="vlabel">&#9651; Today&rsquo;s Scripture &#9651;</div>
+      <div class="vref" id="vref"></div>
+      <div class="vtextbox" id="vtextbox"></div>
+      <div class="fitsec">
+        <div class="fitlabel">&#9651; Daily Discipline &#9651;</div>
+        <div class="fitgrid">
+          <div class="fitcard"><span class="ficon">&#128170;</span><span class="fnum" id="pcount"></span><span class="ftype">Push-ups</span></div>
+          <div class="fitcard"><span class="ficon">&#128293;</span><span class="fnum" id="scount"></span><span class="ftype">Sit-ups</span></div>
+        </div>
+        <div class="rtext" id="rtext"></div>
+      </div>
+    </div>
+    <button class="donebtn" id="donebtn">&#10003; &nbsp; Done for Today</button>
+    <button class="closebtn" id="closebtn">Close</button>
+  </div>
+</div>
+
+<!-- Settings -->
+<div class="sov" id="sov">
+  <div class="ssheet">
+    <div class="shandle"></div>
+    <div class="shdr">
+      <span class="stitle">&#9881;&nbsp; Settings</span>
+      <button class="sxbtn" id="sxbtn">&#10005;</button>
+    </div>
+    <div class="sbody">
+      <div class="ssec">&#9651; Display</div>
+      <div class="trow">
+        <div><div class="tlabel">Show Verse</div><div class="tsub">Display full scripture text in popup</div></div>
+        <label class="iotog"><input type="checkbox" id="tog-verse" checked><div class="iotrk"></div></label>
+      </div>
+      <div class="ssec">&#9651; App Colors</div>
+      <div id="app-colors"></div>
+      <div class="ssec">&#9651; Popup Colors</div>
+      <div id="modal-colors"></div>
+      <button class="resetbtn" id="resetbtn">&#8634;&nbsp; Reset All to Defaults</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const DEV=[
+  {r:'Psalm 23:1-3',t:'The Lord is my shepherd; I shall not want. He makes me lie down in green pastures. He leads me beside still waters. He restores my soul.',n:'Rest in the truth that God provides everything you need today.'},
+  {r:'John 15:5',t:'I am the vine; you are the branches. Whoever abides in me and I in him, he it is that bears much fruit, for apart from me you can do nothing.',n:'Stay connected to the source of all strength.'},
+  {r:'Proverbs 3:5-6',t:'Trust in the Lord with all your heart, and do not lean on your own understanding. In all your ways acknowledge him, and he will make straight your paths.',n:"Surrender today's plans to the One who sees all."},
+  {r:'Isaiah 40:31',t:'But they who wait for the Lord shall renew their strength; they shall mount up with wings like eagles; they shall run and not be weary; they shall walk and not faint.',n:'Your endurance is renewed when you wait on God.'},
+  {r:'Philippians 4:13',t:'I can do all things through him who strengthens me.',n:'Every rep today is a reminder of where true strength comes from.'},
+  {r:'Romans 8:38-39',t:'Neither death nor life, nor angels nor rulers, nor things present nor things to come, nor powers, nor height nor depth, nor anything else in all creation, will be able to separate us from the love of God.',n:'You are held by an unbreakable love.'},
+  {r:'Jeremiah 29:11',t:'For I know the plans I have for you, declares the Lord, plans for welfare and not for evil, to give you a future and a hope.',n:"God's purpose for your life is certain. Trust the process."},
+  {r:'Matthew 6:33',t:'But seek first the kingdom of God and his righteousness, and all these things will be added to you.',n:'Start every morning with this priority and watch the rest align.'},
+  {r:'Psalm 46:10',t:'Be still, and know that I am God. I will be exalted among the nations, I will be exalted in the earth!',n:'In the silence between the reps, listen for His voice.'},
+  {r:'Joshua 1:9',t:'Have I not commanded you? Be strong and courageous. Do not be frightened, and do not be dismayed, for the Lord your God is with you wherever you go.',n:'God goes before you into every challenge you face today.'},
+  {r:'2 Timothy 1:7',t:'For God gave us a spirit not of fear but of power and love and self-control.',n:'Discipline your body knowing it reflects a disciplined spirit.'},
+  {r:'Psalm 119:105',t:'Your word is a lamp to my feet and a light to my path.',n:'Let Scripture guide every decision today, big and small.'},
+  {r:'Colossians 3:23',t:'Whatever you do, work heartily, as for the Lord and not for men.',n:'Give your best in all things today — it is an act of worship.'},
+  {r:'1 Corinthians 6:19-20',t:'Do you not know that your body is a temple of the Holy Spirit within you? You are not your own, for you were bought with a price. So glorify God in your body.',n:'Care for your body as a gift entrusted to you.'},
+  {r:'Galatians 5:22-23',t:'The fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control.',n:'Self-control is a gift of the Spirit. Build it today.'},
+  {r:'Hebrews 12:1',t:'Since we are surrounded by so great a cloud of witnesses, let us also lay aside every weight, and sin which clings so closely, and let us run with endurance the race that is set before us.',n:'Run your race well. Strip off anything holding you back.'},
+  {r:'Psalm 139:14',t:'I praise you, for I am fearfully and wonderfully made. Wonderful are your works; my soul knows it very well.',n:'You are made on purpose. Believe it as you train today.'},
+  {r:'Romans 12:1',t:'I appeal to you therefore, brothers, by the mercies of God, to present your bodies as a living sacrifice, holy and acceptable to God, which is your spiritual worship.',n:'Physical discipline is a form of spiritual devotion.'},
+  {r:'Philippians 4:6-7',t:'Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God. And the peace of God will guard your hearts.',n:'Replace anxiety with gratitude and prayer right now.'},
+  {r:'Lamentations 3:22-23',t:'The steadfast love of the Lord never ceases; his mercies never come to an end; they are new every morning; great is your faithfulness.',n:'Every morning is a fresh start. Receive His mercy today.'},
+  {r:'Psalm 27:14',t:'Wait for the Lord; be strong, and let your heart take courage; wait for the Lord!',n:'Strength and patience go together. Cultivate both.'},
+  {r:'Micah 6:8',t:'He has told you, O man, what is good; and what does the Lord require of you but to do justice, and to love kindness, and to walk humbly with your God.',n:'Three things. Justice. Kindness. Humility. Practice one today.'},
+  {r:'Matthew 5:6',t:'Blessed are those who hunger and thirst for righteousness, for they shall be satisfied.',n:'Hunger for God more than anything else this world offers.'},
+  {r:'Isaiah 41:10',t:'Fear not, for I am with you; be not dismayed, for I am your God; I will strengthen you, I will help you, I will uphold you with my righteous right hand.',n:"God's hand is on you. You are not alone in any of this."},
+  {r:'Psalm 37:4',t:'Delight yourself in the Lord, and he will give you the desires of your heart.',n:'Align your desires with His will and watch them transform.'},
+  {r:'Ephesians 6:10',t:'Finally, be strong in the Lord and in the strength of his might.',n:"Your real power source is not physical — it's spiritual."},
+  {r:'1 Peter 5:7',t:'Casting all your anxieties on him, because he cares for you.',n:'Let it go. He can carry what you cannot.'},
+  {r:'Psalm 16:8',t:'I have set the Lord always before me; because he is at my right hand, I shall not be shaken.',n:'Keep God at the center today and stand firm.'},
+  {r:'John 14:27',t:'Peace I leave with you; my peace I give to you. Not as the world gives do I give to you. Let not your hearts be troubled, neither let them be afraid.',n:'His peace transcends every circumstance you face.'},
+  {r:'Hebrews 11:1',t:'Now faith is the assurance of things hoped for, the conviction of things not seen.',n:'Grow your faith today by acting on what you believe, not what you see.'},
+  {r:'Psalm 121:1-2',t:'I lift up my eyes to the hills. From where does my help come? My help comes from the Lord, who made heaven and earth.',n:'Look up today. Your help is on the way.'}
+];
+
+/* === COLOR DEFINITIONS (Purdue defaults) === */
+const APP_COLORS=[
+  {v:'--c-bg',l:'App Background',d:'#1A1A1A'},
+  {v:'--c-header-bg',l:'Header Background',d:'#111111'},
+  {v:'--c-header-title',l:'Header Title Text',d:'#CFB991'},
+  {v:'--c-header-sub',l:'Header Subtitle / Cross',d:'#CFB991'},
+  {v:'--c-month-label',l:'Month Label',d:'#CFB991'},
+  {v:'--c-nav-btn',l:'Nav Arrow Color',d:'#CFB991'},
+  {v:'--c-day-header',l:'Day Column Headers',d:'#CFB991'},
+  {v:'--c-day-num',l:'Day Number Text',d:'#F0EAD6'},
+  {v:'--c-today-border',l:'Today Highlight Color',d:'#CFB991'},
+  {v:'--c-future-num',l:'Future Day Numbers',d:'#7A7060'},
+  {v:'--c-past-num',l:'Past Day Numbers',d:'#454035'},
+  {v:'--c-red-x',l:'Past Day X Mark',d:'#C0392B'},
+  {v:'--c-footer-text',l:'Footer Quote Text',d:'#8A7D6A'}
+];
+const MODAL_COLORS=[
+  {v:'--c-modal-bg',l:'Popup Background',d:'#222222'},
+  {v:'--c-modal-banner-bg',l:'Banner Background',d:'#111111'},
+  {v:'--c-modal-dow',l:'Day of Week Text',d:'#CFB991'},
+  {v:'--c-modal-date',l:'Date Text',d:'#F0EAD6'},
+  {v:'--c-modal-ornament',l:'Ornament / Cross',d:'#CFB991'},
+  {v:'--c-verse-label',l:'Scripture Label',d:'#CFB991'},
+  {v:'--c-verse-ref',l:'Verse Reference',d:'#F0EAD6'},
+  {v:'--c-verse-text',l:'Verse Body Text',d:'#E8DFC8'},
+  {v:'--c-verse-box-bg',l:'Verse Box Background',d:'#181818'},
+  {v:'--c-fit-label',l:'Discipline Label',d:'#CFB991'},
+  {v:'--c-fit-number',l:'Exercise Numbers',d:'#F0EAD6'},
+  {v:'--c-fit-type',l:'Exercise Type Text',d:'#8A7D6A'},
+  {v:'--c-fit-card-bg',l:'Exercise Card Background',d:'#181818'},
+  {v:'--c-reflection',l:'Reflection Text',d:'#8A7D6A'},
+  {v:'--c-close-btn',l:'Close Button Text',d:'#F0EAD6'},
+  {v:'--c-close-border',l:'Close Button Border',d:'#CFB991'},
+  {v:'--c-set-bg',l:'Settings Background',d:'#1A1A1A'},
+  {v:'--c-set-title',l:'Settings Title',d:'#F0EAD6'},
+  {v:'--c-set-label',l:'Settings Labels',d:'#8A7D6A'},
+  {v:'--c-set-section',l:'Settings Section Headings',d:'#CFB991'}
+];
+const ALL_COLORS=[...APP_COLORS,...MODAL_COLORS];
+
+/* === STATE === */
+let cfg={};
+try{cfg=JSON.parse(localStorage.getItem('devot_cfg2')||'{}');}catch(e){}
+let showVerse=cfg.showVerse!==undefined?cfg.showVerse:true;
+let doneDays=cfg.doneDays||{};  /* key: "YYYY-M-D" -> true */
+let vy,vm,activeDay=null;
+
+function save(){try{cfg.showVerse=showVerse;cfg.doneDays=doneDays;localStorage.setItem('devot_cfg2',JSON.stringify(cfg));}catch(e){}}
+
+function applyColors(){
+  ALL_COLORS.forEach(def=>{document.documentElement.style.setProperty(def.v,cfg[def.v]||def.d);});
+}
+
+function buildColorRows(cid,defs){
+  const c=document.getElementById(cid);
+  defs.forEach(def=>{
+    const cur=cfg[def.v]||def.d;
+    const row=document.createElement('div');row.className='crow';
+    row.innerHTML='<span class="clabel">'+def.l+'</span><div class="cswatch" style="background:'+cur+'"><input type="color" value="'+cur+'" data-v="'+def.v+'"></div>';
+    row.querySelector('input').addEventListener('input',function(){
+      const val=this.value;this.parentElement.style.background=val;
+      cfg[this.dataset.v]=val;document.documentElement.style.setProperty(this.dataset.v,val);save();
+    });
+    c.appendChild(row);
+  });
+}
+
+function resetAll(){
+  const sv=showVerse,dd=doneDays;
+  cfg={showVerse:sv,doneDays:dd};
+  save();applyColors();
+  document.querySelectorAll('.cswatch input[type=color]').forEach(inp=>{
+    const def=ALL_COLORS.find(d=>d.v===inp.dataset.v);
+    if(def){inp.value=def.d;inp.parentElement.style.background=def.d;}
+  });
+}
+
+/* === CONFETTI === */
+function launchConfetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  canvas.style.display='block';
+  const ctx=canvas.getContext('2d');
+  /* Purdue colors confetti: gold, black, white */
+  const colors=['#CFB991','#F0EAD6','#B89A5A','#FFD700','#fff','#222222','#DAAA00'];
+  const pieces=[];
+  for(let i=0;i<160;i++){
+    pieces.push({
+      x:Math.random()*canvas.width,
+      y:-10-Math.random()*200,
+      w:6+Math.random()*8,h:8+Math.random()*10,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      rot:Math.random()*360,
+      spin:(Math.random()-.5)*8,
+      vx:(Math.random()-.5)*4,
+      vy:2+Math.random()*4,
+      alpha:1
+    });
+  }
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      ctx.save();ctx.globalAlpha=p.alpha;ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.spin;p.vy+=0.07;
+      if(frame>90)p.alpha-=0.018;
+    });
+    frame++;
+    if(frame<150)requestAnimationFrame(draw);
+    else{canvas.style.display='none';ctx.clearRect(0,0,canvas.width,canvas.height);}
+  }
+  draw();
+}
+
+/* === CALENDAR === */
+function today(){const n=new Date();return{y:n.getFullYear(),m:n.getMonth(),d:n.getDate()};}
+function dayKey(y,m,d){return y+'-'+m+'-'+d;}
+
+function getDev(year,month,day){
+  const seed=year*10000+month*100+day;
+  const idx=((seed%DEV.length)+DEV.length)%DEV.length;
+  const pu=15+((seed*7+day*3)%26);
+  const su=15+((seed*11+day*5)%26);
+  return{...DEV[idx],pu,su};
+}
+
+function renderCal(){
+  const t=today();
+  const g=document.getElementById('cgrid');g.innerHTML='';
+  document.getElementById('month-label').textContent=MONTHS[vm];
+  document.getElementById('hdr-year').textContent=vy;
+  const first=new Date(vy,vm,1).getDay();
+  const dim=new Date(vy,vm+1,0).getDate();
+  for(let i=0;i<first;i++){const e=document.createElement('div');e.className='dc empty';g.appendChild(e);}
+  for(let d=1;d<=dim;d++){
+    const cell=document.createElement('div');cell.className='dc';cell.textContent=d;
+    const isT=(d===t.d&&vm===t.m&&vy===t.y);
+    const isP=(vy<t.y)||(vy===t.y&&vm<t.m)||(vy===t.y&&vm===t.m&&d<t.d);
+    const isDone=!!doneDays[dayKey(vy,vm,d)];
+    if(isT)cell.classList.add('today');
+    else if(isP)cell.classList.add('past');
+    else cell.classList.add('future');
+    if(isDone)cell.classList.add('xed');
+    cell.addEventListener('click',()=>openDay(vy,vm,d));
+    g.appendChild(cell);
+  }
+}
+
+function applyVerseToggle(){
+  document.getElementById('vtextbox').classList.toggle('hide',!showVerse);
+}
+
+function openDay(year,month,day){
+  const dv=getDev(year,month,day);
+  const dow=new Date(year,month,day).getDay();
+  activeDay={y:year,m:month,d:day};
+  document.getElementById('mdow').textContent=DOW[dow];
+  document.getElementById('mdate').textContent=MONTHS[month]+' '+day+', '+year;
+  document.getElementById('vref').textContent=dv.r;
+  document.getElementById('vtextbox').textContent=dv.t;
+  document.getElementById('pcount').textContent=dv.pu;
+  document.getElementById('scount').textContent=dv.su;
+  document.getElementById('rtext').textContent=dv.n;
+  applyVerseToggle();
+  /* Update done button state */
+  const isDone=!!doneDays[dayKey(year,month,day)];
+  const btn=document.getElementById('donebtn');
+  if(isDone){btn.textContent='\u2713\u2713  Completed!';btn.classList.add('completed');}
+  else{btn.innerHTML='&#10003; &nbsp; Done for Today';btn.classList.remove('completed');}
+  document.getElementById('mov').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+
+function closeDay(){document.getElementById('mov').classList.remove('on');document.body.style.overflow='';}
+function openSettings(){document.getElementById('sov').classList.add('on');document.getElementById('gear-btn').classList.add('open');document.body.style.overflow='hidden';}
+function closeSettings(){document.getElementById('sov').classList.remove('on');document.getElementById('gear-btn').classList.remove('open');document.body.style.overflow='';}
+
+/* === DONE BUTTON === */
+document.getElementById('donebtn').addEventListener('click',function(){
+  if(!activeDay)return;
+  const key=dayKey(activeDay.y,activeDay.m,activeDay.d);
+  if(doneDays[key]){
+    /* Already done - allow un-marking */
+    delete doneDays[key];save();renderCal();
+    this.innerHTML='&#10003; &nbsp; Done for Today';this.classList.remove('completed');
+    return;
+  }
+  doneDays[key]=true;save();
+  this.textContent='\u2713\u2713  Completed!';this.classList.add('completed');
+  /* Short delay then confetti + close */
+  setTimeout(()=>{
+    closeDay();
+    renderCal();
+    setTimeout(launchConfetti,100);
+  },350);
+});
+
+/* === OTHER EVENTS === */
+document.getElementById('closebtn').addEventListener('click',closeDay);
+document.getElementById('mov').addEventListener('click',function(e){if(e.target===this)closeDay();});
+document.getElementById('gear-btn').addEventListener('click',openSettings);
+document.getElementById('sxbtn').addEventListener('click',closeSettings);
+document.getElementById('sov').addEventListener('click',function(e){if(e.target===this)closeSettings();});
+document.getElementById('prev-btn').addEventListener('click',()=>{vm--;if(vm<0){vm=11;vy--;}renderCal();});
+document.getElementById('next-btn').addEventListener('click',()=>{vm++;if(vm>11){vm=0;vy++;}renderCal();});
+document.getElementById('tog-verse').addEventListener('change',function(){showVerse=this.checked;save();applyVerseToggle();});
+document.getElementById('resetbtn').addEventListener('click',resetAll);
+
+/* === INIT (run after page fully loads for better iOS Safari compatibility) === */
+window.addEventListener("load", function() {
+  applyColors();
+  document.getElementById('tog-verse').checked = showVerse;
+  buildColorRows('app-colors', APP_COLORS);
+  buildColorRows('modal-colors', MODAL_COLORS);
+  const t2 = today();
+  vy = t2.y;
+  vm = t2.m;
+  renderCal();
+});
+</script>
+</body>
+</html>
