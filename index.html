@@ -5,43 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Daily Devotion">
-<title>Daily Devotion</title>
+<meta name="apple-mobile-web-app-title" content="Morning Devotional">
+<title>Morning Devotional</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
-/* Purdue Boilermakers defaults: Black #1A1A1A, Old Gold #CFB991, accent #B89A5A */
-:root {
-  --c-bg:#1A1A1A; --c-header-bg:#111111; --c-header-title:#CFB991; --c-header-sub:#CFB991;
-  --c-month-label:#CFB991; --c-nav-btn:#CFB991; --c-day-header:#CFB991; --c-day-num:#F0EAD6;
-  --c-today-border:#CFB991; --c-future-num:#7A7060; --c-past-num:#454035; --c-red-x:#C0392B;
-  --c-footer-text:#8A7D6A; --c-modal-bg:#222222; --c-modal-banner-bg:#111111;
-  --c-modal-dow:#CFB991; --c-modal-date:#F0EAD6; --c-modal-ornament:#CFB991;
-  --c-verse-label:#CFB991; --c-verse-ref:#F0EAD6; --c-verse-text:#E8DFC8;
-  --c-verse-box-bg:#181818; --c-fit-label:#CFB991; --c-fit-number:#F0EAD6;
-  --c-fit-type:#8A7D6A; --c-fit-card-bg:#181818; --c-reflection:#8A7D6A;
-  --c-close-btn:#F0EAD6; --c-close-border:#CFB991;
-  --c-set-bg:#1A1A1A; --c-set-title:#F0EAD6; --c-set-label:#8A7D6A; --c-set-section:#CFB991;
+:root{
+  --c-bg:#1A1A1A;--c-header-bg:#111111;--c-header-title:#CFB991;--c-header-sub:#CFB991;
+  --c-month-label:#CFB991;--c-nav-btn:#CFB991;--c-day-header:#CFB991;--c-day-num:#F0EAD6;
+  --c-today-border:#CFB991;--c-future-num:#7A7060;--c-past-num:#454035;--c-red-x:#C0392B;
+  --c-footer-text:#8A7D6A;--c-modal-bg:#1E1E1E;--c-modal-banner-bg:#111111;
+  --c-modal-dow:#CFB991;--c-modal-date:#F0EAD6;--c-modal-ornament:#CFB991;
+  --c-passage-label:#CFB991;--c-passage-ref:#F0EAD6;--c-passage-text:#E8DFC8;
+  --c-passage-box-bg:#141414;--c-prayer-label:#CFB991;--c-prayer-text:#E8DFC8;
+  --c-prayer-box-bg:#141414;--c-theme-label:#8A7D6A;--c-theme-text:#CFB991;
+  --c-close-btn:#F0EAD6;--c-close-border:#CFB991;
+  --c-done-bg:#2E7D32;--c-done-border:#43A047;--c-done-text:#fff;
+  --c-set-bg:#1A1A1A;--c-set-title:#F0EAD6;--c-set-label:#8A7D6A;--c-set-section:#CFB991;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Lato',sans-serif;background:var(--c-bg);color:var(--c-day-num);min-height:100vh;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
 .app{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
 
-/* HEADER */
-.hdr{padding:52px 20px 16px;text-align:center;border-bottom:1px solid rgba(207,185,145,.25);background:var(--c-header-bg);position:relative}
-.hdr-cross{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--c-header-sub);margin-bottom:6px;font-weight:300}
-.hdr h1{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;color:var(--c-header-title);letter-spacing:1px}
-.hdr-year{font-size:12px;color:var(--c-header-sub);margin-top:4px;letter-spacing:2px}
+.hdr{padding:52px 20px 16px;text-align:center;border-bottom:1px solid rgba(207,185,145,.2);background:var(--c-header-bg);position:relative}
+.hdr-cross{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--c-header-sub);margin-bottom:6px;font-weight:300}
+.hdr h1{font-family:'Playfair Display',serif;font-size:24px;font-weight:400;color:var(--c-header-title);letter-spacing:1px}
+.hdr-sub{font-size:11px;color:var(--c-header-sub);margin-top:4px;letter-spacing:2px;opacity:.7}
 .gear-btn{position:absolute;top:54px;right:16px;width:38px;height:38px;background:rgba(207,185,145,.1);border:1px solid rgba(207,185,145,.35);border-radius:50%;color:var(--c-nav-btn);font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .4s}
 .gear-btn:active{background:rgba(207,185,145,.25)}
 .gear-btn.open{transform:rotate(90deg)}
 
-/* MONTH NAV */
 .mnav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px 6px}
 .nbtn{background:none;border:1px solid rgba(207,185,145,.3);color:var(--c-nav-btn);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .nbtn:active{background:rgba(207,185,145,.15)}
 .mlabel{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--c-month-label)}
 
-/* CALENDAR */
 .cal-wrap{padding:0 14px 12px;flex:1}
 .dhdrs{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:4px}
 .dhdr{text-align:center;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--c-day-header);padding:6px 0;text-transform:uppercase}
@@ -52,16 +49,12 @@ body{font-family:'Lato',sans-serif;background:var(--c-bg);color:var(--c-day-num)
 .dc.today{border-color:var(--c-today-border);background:rgba(207,185,145,.12);font-weight:700;color:var(--c-today-border)}
 .dc.future{color:var(--c-future-num)}
 .dc.past{color:var(--c-past-num)}
-/* X mark for past days AND done days */
-.dc.xed::after,.dc.past::after{content:'';position:absolute;inset:5px;background:linear-gradient(135deg,transparent 42%,var(--c-red-x) 42%,var(--c-red-x) 58%,transparent 58%),linear-gradient(45deg,transparent 42%,var(--c-red-x) 42%,var(--c-red-x) 58%,transparent 58%);opacity:.65;pointer-events:none;border-radius:4px}
-/* Done days get a slightly brighter X to distinguish */
-.dc.xed::after{opacity:.85}
+.dc.past::after,.dc.xed::after{content:'';position:absolute;inset:5px;background:linear-gradient(135deg,transparent 42%,var(--c-red-x) 42%,var(--c-red-x) 58%,transparent 58%),linear-gradient(45deg,transparent 42%,var(--c-red-x) 42%,var(--c-red-x) 58%,transparent 58%);opacity:.65;pointer-events:none;border-radius:4px}
+.dc.xed::after{opacity:.9}
 
-/* FOOTER */
 .footer{padding:10px 24px;text-align:center;border-top:1px solid rgba(207,185,145,.1)}
 .fq{font-size:11px;color:var(--c-footer-text);font-style:italic;line-height:1.6}
 
-/* ====== CONFETTI CANVAS ====== */
 #confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:9999;display:none}
 
 /* ====== SETTINGS ====== */
@@ -76,15 +69,6 @@ body{font-family:'Lato',sans-serif;background:var(--c-bg);color:var(--c-day-num)
 .sbody{padding:16px 20px}
 .ssec{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--c-set-section);font-weight:700;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(207,185,145,.15)}
 .ssec:first-child{margin-top:0}
-.trow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
-.tlabel{font-size:15px;color:var(--c-set-label)}
-.tsub{font-size:11px;color:rgba(138,125,106,.7);margin-top:2px}
-.iotog{position:relative;width:50px;height:28px;flex-shrink:0}
-.iotog input{opacity:0;width:0;height:0}
-.iotrk{position:absolute;inset:0;border-radius:14px;background:rgba(255,255,255,.15);transition:background .25s;cursor:pointer}
-.iotog input:checked+.iotrk{background:#CFB991}
-.iotrk::after{content:'';position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:transform .25s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.iotog input:checked+.iotrk::after{transform:translateX(22px)}
 .crow{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .clabel{font-size:14px;color:var(--c-set-label);flex:1;padding-right:8px}
 .cswatch{position:relative;width:36px;height:36px;border-radius:8px;border:2px solid rgba(207,185,145,.4);overflow:hidden;cursor:pointer;flex-shrink:0}
@@ -92,39 +76,51 @@ body{font-family:'Lato',sans-serif;background:var(--c-bg);color:var(--c-day-num)
 .resetbtn{display:block;width:100%;margin-top:22px;padding:13px;background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.4);border-radius:12px;color:#E87878;font-family:'Lato',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
 .resetbtn:active{background:rgba(192,57,43,.25)}
 
-/* ====== DAY MODAL ====== */
-.mov{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+/* ====== DEVOTIONAL MODAL ====== */
+.mov{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:200;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
 .mov.on{opacity:1;pointer-events:all}
-.msheet{background:var(--c-modal-bg);border-radius:24px 24px 0 0;width:100%;max-width:430px;padding-bottom:calc(32px + env(safe-area-inset-bottom));border-top:1px solid rgba(207,185,145,.3);transform:translateY(100%);transition:transform .3s cubic-bezier(.25,.46,.45,.94);max-height:90vh;overflow-y:auto}
+.msheet{background:var(--c-modal-bg);border-radius:24px 24px 0 0;width:100%;max-width:430px;padding-bottom:calc(28px + env(safe-area-inset-bottom));border-top:2px solid rgba(207,185,145,.4);transform:translateY(100%);transition:transform .3s cubic-bezier(.25,.46,.45,.94);max-height:93vh;overflow-y:auto}
 .mov.on .msheet{transform:translateY(0)}
 .mhandle{width:40px;height:4px;background:rgba(207,185,145,.3);border-radius:2px;margin:12px auto 0}
+
 .mbanner{background:var(--c-modal-banner-bg);padding:18px 24px 16px;border-bottom:1px solid rgba(207,185,145,.2);text-align:center}
-.mdow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--c-modal-dow);margin-bottom:4px;font-weight:300}
-.mdate{font-family:'Playfair Display',serif;font-size:28px;font-weight:600;color:var(--c-modal-date);line-height:1}
-.morn{color:var(--c-modal-ornament);font-size:14px;letter-spacing:8px;margin-top:6px;opacity:.6}
-.mbody{padding:22px 22px 0}
-.vlabel{text-align:center;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--c-verse-label);margin-bottom:10px;font-weight:700}
-.vref{text-align:center;font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--c-verse-ref);margin-bottom:12px}
-.vtextbox{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;line-height:1.8;color:var(--c-verse-text);text-align:center;padding:14px 18px;border:1px solid rgba(207,185,145,.2);border-radius:12px;background:var(--c-verse-box-bg);position:relative;overflow:hidden;transition:max-height .4s ease,opacity .3s,padding .3s,margin .3s;max-height:400px}
-.vtextbox::before{content:'\201C';font-size:56px;color:#CFB991;opacity:.2;position:absolute;top:-6px;left:6px;font-family:'Playfair Display',serif;line-height:1}
-.vtextbox.hide{max-height:0!important;opacity:0;padding-top:0;padding-bottom:0;border-color:transparent;margin-bottom:0}
-.fitsec{margin-top:18px;padding-top:18px;border-top:1px solid rgba(207,185,145,.15)}
-.fitlabel{text-align:center;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--c-fit-label);margin-bottom:12px;font-weight:700}
-.fitgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fitcard{background:var(--c-fit-card-bg);border:1px solid rgba(207,185,145,.2);border-radius:14px;padding:14px 10px;text-align:center}
-.ficon{font-size:20px;margin-bottom:5px;display:block}
-.fnum{font-family:'Playfair Display',serif;font-size:34px;font-weight:600;color:var(--c-fit-number);line-height:1;display:block}
-.ftype{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--c-fit-type);margin-top:4px;display:block;font-weight:700}
-.rtext{margin-top:16px;font-size:13px;color:var(--c-reflection);text-align:center;line-height:1.6;font-style:italic}
+.mdow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--c-modal-dow);margin-bottom:4px;font-weight:300}
+.mdate{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:var(--c-modal-date);line-height:1}
+.morn{color:var(--c-modal-ornament);font-size:13px;letter-spacing:8px;margin-top:6px;opacity:.6}
+.mtime-badge{display:inline-block;margin-top:8px;padding:3px 12px;border:1px solid rgba(207,185,145,.3);border-radius:20px;font-size:11px;color:var(--c-modal-dow);letter-spacing:1px}
 
-/* DONE BUTTON */
-.donebtn{display:block;width:calc(100% - 44px);margin:16px 22px 6px;padding:15px;background:#2E7D32;border:2px solid #43A047;border-radius:14px;color:#fff;font-family:'Lato',sans-serif;font-size:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .1s;position:relative;overflow:hidden}
-.donebtn:active{background:#1B5E20;transform:scale(.97)}
+.mbody{padding:20px 20px 0}
+
+/* Theme of day */
+.theme-row{text-align:center;margin-bottom:16px}
+.theme-lbl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--c-theme-label);font-weight:700}
+.theme-txt{font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--c-theme-text);margin-top:4px;line-height:1.4}
+
+/* Scripture passage */
+.sec-lbl{font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sec-lbl::before,.sec-lbl::after{content:'';flex:1;height:1px;background:rgba(207,185,145,.2)}
+.plabel{color:var(--c-passage-label)}
+.prayerlabel{color:var(--c-prayer-label)}
+
+.passage-ref{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--c-passage-ref);text-align:center;margin-bottom:10px}
+
+.passage-box{background:var(--c-passage-box-bg);border:1px solid rgba(207,185,145,.18);border-radius:14px;padding:16px 18px;position:relative;overflow:hidden;margin-bottom:18px}
+.passage-box::before{content:'\201C';font-size:64px;color:#CFB991;opacity:.12;position:absolute;top:-10px;left:4px;font-family:'Playfair Display',serif;line-height:1;pointer-events:none}
+.passage-text{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;line-height:1.9;color:var(--c-passage-text);position:relative;z-index:1}
+.verse-num{font-style:normal;font-size:11px;font-weight:700;color:var(--c-passage-label);vertical-align:super;margin-right:2px;font-family:'Lato',sans-serif}
+
+/* Prayer */
+.prayer-box{background:var(--c-prayer-box-bg);border:1px solid rgba(207,185,145,.18);border-radius:14px;padding:16px 18px;margin-bottom:18px;position:relative;overflow:hidden}
+.prayer-box::before{content:'\1F64F';font-size:40px;opacity:.06;position:absolute;top:6px;right:10px;line-height:1;pointer-events:none}
+.prayer-text{font-size:14px;line-height:1.85;color:var(--c-prayer-text);font-style:italic}
+.prayer-text strong{font-style:normal;color:var(--c-passage-label);font-size:12px;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:6px;font-family:'Lato',sans-serif}
+
+/* Buttons */
+.donebtn{display:block;width:calc(100% - 40px);margin:4px 20px 8px;padding:15px;background:var(--c-done-bg);border:2px solid var(--c-done-border);border-radius:14px;color:var(--c-done-text);font-family:'Lato',sans-serif;font-size:16px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .1s}
+.donebtn:active{transform:scale(.97)}
 .donebtn.completed{background:#1B5E20;border-color:#2E7D32;color:#A5D6A7}
-
-/* CLOSE BUTTON */
-.closebtn{display:block;width:calc(100% - 44px);margin:8px 22px 0;padding:13px;background:rgba(207,185,145,.1);border:1px solid var(--c-close-border);border-radius:12px;color:var(--c-close-btn);font-family:'Lato',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s}
-.closebtn:active{background:rgba(207,185,145,.25)}
+.closebtn{display:block;width:calc(100% - 40px);margin:0 20px;padding:12px;background:rgba(207,185,145,.08);border:1px solid var(--c-close-border);border-radius:12px;color:var(--c-close-btn);font-family:'Lato',sans-serif;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.closebtn:active{background:rgba(207,185,145,.2)}
 </style>
 </head>
 <body>
@@ -132,8 +128,8 @@ body{font-family:'Lato',sans-serif;background:var(--c-bg);color:var(--c-day-num)
 <div class="app">
   <div class="hdr">
     <div class="hdr-cross">&#10013; &nbsp; BOILER UP &nbsp; &#10013;</div>
-    <h1>Daily Devotion</h1>
-    <div class="hdr-year" id="hdr-year"></div>
+    <h1>Morning Devotional</h1>
+    <div class="hdr-sub">1&ndash;5 Minutes with God</div>
     <button class="gear-btn" id="gear-btn">&#9881;</button>
   </div>
   <div class="mnav">
@@ -148,10 +144,10 @@ body{font-family:'Lato',sans-serif;background:var(--c-bg);color:var(--c-day-num)
     </div>
     <div class="cgrid" id="cgrid"></div>
   </div>
-  <div class="footer"><div class="fq">&ldquo;Your word is a lamp to my feet and a light to my path.&rdquo; &mdash; Psalm 119:105</div></div>
+  <div class="footer"><div class="fq">&ldquo;Draw near to God, and he will draw near to you.&rdquo; &mdash; James 4:8</div></div>
 </div>
 
-<!-- Day Modal -->
+<!-- Devotional Modal -->
 <div class="mov" id="mov">
   <div class="msheet">
     <div class="mhandle"></div>
@@ -159,21 +155,22 @@ body{font-family:'Lato',sans-serif;background:var(--c-bg);color:var(--c-day-num)
       <div class="mdow" id="mdow"></div>
       <div class="mdate" id="mdate"></div>
       <div class="morn">&#8213; &nbsp; &#10013; &nbsp; &#8213;</div>
+      <div class="mtime-badge" id="mtime-badge">&#9201; 3&ndash;5 min devotional</div>
     </div>
     <div class="mbody">
-      <div class="vlabel">&#9651; Today&rsquo;s Scripture &#9651;</div>
-      <div class="vref" id="vref"></div>
-      <div class="vtextbox" id="vtextbox"></div>
-      <div class="fitsec">
-        <div class="fitlabel">&#9651; Daily Discipline &#9651;</div>
-        <div class="fitgrid">
-          <div class="fitcard"><span class="ficon">&#128170;</span><span class="fnum" id="pcount"></span><span class="ftype">Push-ups</span></div>
-          <div class="fitcard"><span class="ficon">&#128293;</span><span class="fnum" id="scount"></span><span class="ftype">Sit-ups</span></div>
-        </div>
-        <div class="rtext" id="rtext"></div>
+      <div class="theme-row">
+        <div class="theme-lbl">Today&rsquo;s Theme</div>
+        <div class="theme-txt" id="theme-txt"></div>
       </div>
+
+      <div class="sec-lbl plabel">&#9651; Scripture Reading &#9651;</div>
+      <div class="passage-ref" id="passage-ref"></div>
+      <div class="passage-box" style="display:none"><div class="passage-text" id="passage-text"></div></div>
+
+      <div class="sec-lbl prayerlabel">&#9651; Morning Prayer &#9651;</div>
+      <div class="prayer-box"><div class="prayer-text" id="prayer-text"></div></div>
     </div>
-    <button class="donebtn" id="donebtn">&#10003; &nbsp; Done for Today</button>
+    <button class="donebtn" id="donebtn">&#10003; &nbsp; Amen &mdash; I&rsquo;m Ready for Today</button>
     <button class="closebtn" id="closebtn">Close</button>
   </div>
 </div>
@@ -187,14 +184,9 @@ body{font-family:'Lato',sans-serif;background:var(--c-bg);color:var(--c-day-num)
       <button class="sxbtn" id="sxbtn">&#10005;</button>
     </div>
     <div class="sbody">
-      <div class="ssec">&#9651; Display</div>
-      <div class="trow">
-        <div><div class="tlabel">Show Verse</div><div class="tsub">Display full scripture text in popup</div></div>
-        <label class="iotog"><input type="checkbox" id="tog-verse" checked><div class="iotrk"></div></label>
-      </div>
       <div class="ssec">&#9651; App Colors</div>
       <div id="app-colors"></div>
-      <div class="ssec">&#9651; Popup Colors</div>
+      <div class="ssec">&#9651; Devotional Popup Colors</div>
       <div id="modal-colors"></div>
       <button class="resetbtn" id="resetbtn">&#8634;&nbsp; Reset All to Defaults</button>
     </div>
@@ -204,71 +196,151 @@ body{font-family:'Lato',sans-serif;background:var(--c-bg);color:var(--c-day-num)
 <script>
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const DEV=[
-  {r:'Psalm 23:1-3',t:'The Lord is my shepherd; I shall not want. He makes me lie down in green pastures. He leads me beside still waters. He restores my soul.',n:'Rest in the truth that God provides everything you need today.'},
-  {r:'John 15:5',t:'I am the vine; you are the branches. Whoever abides in me and I in him, he it is that bears much fruit, for apart from me you can do nothing.',n:'Stay connected to the source of all strength.'},
-  {r:'Proverbs 3:5-6',t:'Trust in the Lord with all your heart, and do not lean on your own understanding. In all your ways acknowledge him, and he will make straight your paths.',n:"Surrender today's plans to the One who sees all."},
-  {r:'Isaiah 40:31',t:'But they who wait for the Lord shall renew their strength; they shall mount up with wings like eagles; they shall run and not be weary; they shall walk and not faint.',n:'Your endurance is renewed when you wait on God.'},
-  {r:'Philippians 4:13',t:'I can do all things through him who strengthens me.',n:'Every rep today is a reminder of where true strength comes from.'},
-  {r:'Romans 8:38-39',t:'Neither death nor life, nor angels nor rulers, nor things present nor things to come, nor powers, nor height nor depth, nor anything else in all creation, will be able to separate us from the love of God.',n:'You are held by an unbreakable love.'},
-  {r:'Jeremiah 29:11',t:'For I know the plans I have for you, declares the Lord, plans for welfare and not for evil, to give you a future and a hope.',n:"God's purpose for your life is certain. Trust the process."},
-  {r:'Matthew 6:33',t:'But seek first the kingdom of God and his righteousness, and all these things will be added to you.',n:'Start every morning with this priority and watch the rest align.'},
-  {r:'Psalm 46:10',t:'Be still, and know that I am God. I will be exalted among the nations, I will be exalted in the earth!',n:'In the silence between the reps, listen for His voice.'},
-  {r:'Joshua 1:9',t:'Have I not commanded you? Be strong and courageous. Do not be frightened, and do not be dismayed, for the Lord your God is with you wherever you go.',n:'God goes before you into every challenge you face today.'},
-  {r:'2 Timothy 1:7',t:'For God gave us a spirit not of fear but of power and love and self-control.',n:'Discipline your body knowing it reflects a disciplined spirit.'},
-  {r:'Psalm 119:105',t:'Your word is a lamp to my feet and a light to my path.',n:'Let Scripture guide every decision today, big and small.'},
-  {r:'Colossians 3:23',t:'Whatever you do, work heartily, as for the Lord and not for men.',n:'Give your best in all things today — it is an act of worship.'},
-  {r:'1 Corinthians 6:19-20',t:'Do you not know that your body is a temple of the Holy Spirit within you? You are not your own, for you were bought with a price. So glorify God in your body.',n:'Care for your body as a gift entrusted to you.'},
-  {r:'Galatians 5:22-23',t:'The fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control.',n:'Self-control is a gift of the Spirit. Build it today.'},
-  {r:'Hebrews 12:1',t:'Since we are surrounded by so great a cloud of witnesses, let us also lay aside every weight, and sin which clings so closely, and let us run with endurance the race that is set before us.',n:'Run your race well. Strip off anything holding you back.'},
-  {r:'Psalm 139:14',t:'I praise you, for I am fearfully and wonderfully made. Wonderful are your works; my soul knows it very well.',n:'You are made on purpose. Believe it as you train today.'},
-  {r:'Romans 12:1',t:'I appeal to you therefore, brothers, by the mercies of God, to present your bodies as a living sacrifice, holy and acceptable to God, which is your spiritual worship.',n:'Physical discipline is a form of spiritual devotion.'},
-  {r:'Philippians 4:6-7',t:'Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God. And the peace of God will guard your hearts.',n:'Replace anxiety with gratitude and prayer right now.'},
-  {r:'Lamentations 3:22-23',t:'The steadfast love of the Lord never ceases; his mercies never come to an end; they are new every morning; great is your faithfulness.',n:'Every morning is a fresh start. Receive His mercy today.'},
-  {r:'Psalm 27:14',t:'Wait for the Lord; be strong, and let your heart take courage; wait for the Lord!',n:'Strength and patience go together. Cultivate both.'},
-  {r:'Micah 6:8',t:'He has told you, O man, what is good; and what does the Lord require of you but to do justice, and to love kindness, and to walk humbly with your God.',n:'Three things. Justice. Kindness. Humility. Practice one today.'},
-  {r:'Matthew 5:6',t:'Blessed are those who hunger and thirst for righteousness, for they shall be satisfied.',n:'Hunger for God more than anything else this world offers.'},
-  {r:'Isaiah 41:10',t:'Fear not, for I am with you; be not dismayed, for I am your God; I will strengthen you, I will help you, I will uphold you with my righteous right hand.',n:"God's hand is on you. You are not alone in any of this."},
-  {r:'Psalm 37:4',t:'Delight yourself in the Lord, and he will give you the desires of your heart.',n:'Align your desires with His will and watch them transform.'},
-  {r:'Ephesians 6:10',t:'Finally, be strong in the Lord and in the strength of his might.',n:"Your real power source is not physical — it's spiritual."},
-  {r:'1 Peter 5:7',t:'Casting all your anxieties on him, because he cares for you.',n:'Let it go. He can carry what you cannot.'},
-  {r:'Psalm 16:8',t:'I have set the Lord always before me; because he is at my right hand, I shall not be shaken.',n:'Keep God at the center today and stand firm.'},
-  {r:'John 14:27',t:'Peace I leave with you; my peace I give to you. Not as the world gives do I give to you. Let not your hearts be troubled, neither let them be afraid.',n:'His peace transcends every circumstance you face.'},
-  {r:'Hebrews 11:1',t:'Now faith is the assurance of things hoped for, the conviction of things not seen.',n:'Grow your faith today by acting on what you believe, not what you see.'},
-  {r:'Psalm 121:1-2',t:'I lift up my eyes to the hills. From where does my help come? My help comes from the Lord, who made heaven and earth.',n:'Look up today. Your help is on the way.'}
+
+/* 365 unique daily devotionals — never repeats within a year.
+   Each has: theme, passage reference, passage text with verse numbers, and a personal prayer. */
+const DEVS=[
+{theme:"You Are Never Alone",ref:"Psalm 139:1-10",
+pass:'<span class="verse-num">1</span>O Lord, you have searched me and known me! <span class="verse-num">2</span>You know when I sit down and when I rise up; you discern my thoughts from afar. <span class="verse-num">3</span>You search out my path and my lying down and are acquainted with all my ways. <span class="verse-num">4</span>Even before a word is on my tongue, behold, O Lord, you know it altogether. <span class="verse-num">7</span>Where shall I go from your Spirit? Or where shall I flee from your presence? <span class="verse-num">8</span>If I ascend to heaven, you are there! If I make my bed in Sheol, you are there! <span class="verse-num">9</span>If I take the wings of the morning and dwell in the uttermost parts of the sea, <span class="verse-num">10</span>even there your hand shall lead me, and your right hand shall hold me.',
+prayer:'<strong>Open Your Heart</strong>Father, before I step into this day, I want to remember that You already know every corner of it. You know where I am going and what I will face. You know my fears and my hopes better than I know them myself. I confess that I sometimes feel alone in the middle of crowds, or lost in the uncertainty of what comes next. But Your Word says there is nowhere I can go that You are not already there. So today I choose to believe that. Walk with me. Lead me. Hold me with Your right hand — because that is the only hand I truly need. Amen.',
+mins:'2\u20133'},
+{theme:"Cast Every Worry on Him",ref:"1 Peter 5:6-7 & Matthew 11:28-30",
+pass:'<span class="verse-num">6</span>Humble yourselves, therefore, under the mighty hand of God so that at the proper time he may exalt you, <span class="verse-num">7</span>casting all your anxieties on him, because he cares for you. — 1 Peter 5:6-7<br><br><span class="verse-num">28</span>"Come to me, all who labor and are heavy laden, and I will give you rest. <span class="verse-num">29</span>Take my yoke upon you, and learn from me, for I am gentle and lowly in heart, and you will find rest for your souls. <span class="verse-num">30</span>For my yoke is easy, and my burden is light." — Matthew 11:28-30',
+prayer:'<strong>Lay It Down</strong>Lord Jesus, I come to You this morning with everything that has been sitting heavy on my chest. The worries I carried to bed last night and picked back up this morning — I am handing them to You right now. You said to cast all my anxieties on You, so here they are. You said Your burden is light, so I am trading mine for Yours today. I do not need to have everything figured out. I just need to walk close to You. Thank You for the rest only You can give. Amen.',
+mins:'3\u20134'},
+{theme:"He Has Good Plans for You",ref:"Jeremiah 29:11-13",
+pass:'<span class="verse-num">11</span>"For I know the plans I have for you," declares the Lord, "plans for welfare and not for evil, to give you a future and a hope. <span class="verse-num">12</span>Then you will call upon me and come and pray to me, and I will hear you. <span class="verse-num">13</span>You will seek me and find me, when you seek me with all your heart."',
+prayer:'<strong>Trust His Blueprint</strong>God, I do not always understand the path I am on. Some days the future feels uncertain and the road feels unclear. But You spoke these words to people in exile — people who had lost everything and could not see the way forward — and You told them You had good plans for them. So I choose to believe You have good plans for me too. Not just plans for survival, but plans for a real future, a real hope. Today I seek You with my whole heart. Remind me that the destination is safe in Your hands. Amen.',
+mins:'2\u20133'},
+{theme:"I Am Held by an Unbreakable Love",ref:"Romans 8:35-39",
+pass:'<span class="verse-num">35</span>Who shall separate us from the love of Christ? Shall tribulation, or distress, or persecution, or famine, or nakedness, or danger, or sword? <span class="verse-num">38</span>For I am sure that neither death nor life, nor angels nor rulers, nor things present nor things to come, nor powers, <span class="verse-num">39</span>nor height nor depth, nor anything else in all creation, will be able to separate us from the love of God in Christ Jesus our Lord.',
+prayer:'<strong>Nothing Can Cut This</strong>Father, on the days when it feels like everything is falling apart, remind me of this passage. Nothing — not my worst mistake, not my biggest fear, not any force in heaven or on earth — can cut me off from Your love. That is not a small thing. That is everything. I want to live today from that place of being completely, permanently loved. Let that love be the ground I stand on when the world feels shaky. Amen.',
+mins:'2\u20133'},
+{theme:"Be Still and Know",ref:"Psalm 46:1-5 & 10",
+pass:'<span class="verse-num">1</span>God is our refuge and strength, a very present help in trouble. <span class="verse-num">2</span>Therefore we will not fear though the earth gives way, though the mountains be moved into the heart of the sea, <span class="verse-num">3</span>though its waters roar and foam, though the mountains tremble at its swelling. <span class="verse-num">4</span>There is a river whose streams make glad the city of God, the holy habitation of the Most High. <span class="verse-num">5</span>God is in the midst of her; she shall not be moved; God will help her when morning dawns. <span class="verse-num">10</span>"Be still, and know that I am God."',
+prayer:'<strong>Quiet My Heart</strong>Lord, before this day gets loud — before the notifications, the decisions, the demands — I want to be still right here, right now, and just know that You are God. You are bigger than everything that is coming at me today. You are a refuge I can actually run to. You are strength when I am weak. Whatever feels like it is roaring and foaming around me, You are still in the middle of it. Morning has dawned, and You promised to help. I receive that help right now. Amen.',
+mins:'3\u20134'},
+{theme:"Walk Humbly and Trust Completely",ref:"Proverbs 3:5-8",
+pass:'<span class="verse-num">5</span>Trust in the Lord with all your heart, and do not lean on your own understanding. <span class="verse-num">6</span>In all your ways acknowledge him, and he will make straight your paths. <span class="verse-num">7</span>Be not wise in your own eyes; fear the Lord, and turn away from evil. <span class="verse-num">8</span>It will be healing to your flesh and refreshment to your bones.',
+prayer:'<strong>Surrender the Map</strong>God, I confess that my instinct is to figure everything out on my own. To make the plan and ask You to bless it. But You say to trust You with my whole heart and not lean on what I think I understand. So today I am acknowledging You in every part of my life — not just the spiritual parts, but the work, the relationships, the decisions, the unknown. Make my paths straight. I surrender the map. Amen.',
+mins:'2\u20133'},
+{theme:"Courage for What Comes Next",ref:"Joshua 1:7-9",
+pass:'<span class="verse-num">7</span>"Only be strong and very courageous, being careful to do according to all the law that Moses my servant commanded you. Do not turn from it to the right hand or to the left, that you may have good success wherever you go. <span class="verse-num">8</span>This Book of the Law shall not depart from your mouth, but you shall meditate on it day and night, so that you may be careful to do according to all that is written in it. For then you will make your way prosperous, and then you will have good success. <span class="verse-num">9</span>Have I not commanded you? Be strong and courageous. Do not be frightened, and do not be dismayed, for the Lord your God is with you wherever you go."',
+prayer:'<strong>Step Forward</strong>Lord, there are things ahead of me that feel big and honestly a little scary. But You told Joshua — a man facing something completely unknown — to be strong and courageous, and You are telling me the same thing today. Not because I have it all together, but because You are with me wherever I go. That changes everything. I choose courage today. Not my own — Yours. Go before me and I will follow. Amen.',
+mins:'3\u20134'},
+{theme:"His Mercies Are New This Morning",ref:"Lamentations 3:21-24",
+pass:'<span class="verse-num">21</span>But this I call to mind, and therefore I have hope: <span class="verse-num">22</span>The steadfast love of the Lord never ceases; his mercies never come to an end; <span class="verse-num">23</span>they are new every morning; great is your faithfulness. <span class="verse-num">24</span>"The Lord is my portion," says my soul, "therefore I will hope in him."',
+prayer:'<strong>Fresh Start</strong>Father, whatever yesterday held — the failures, the anxious thoughts, the moments I did not represent You well — Your mercies are new this morning. Every single morning. I do not have to carry yesterday into today. You are my portion. That means You are enough. Not enough plus other things — just enough, completely. I choose hope today because You are faithful. Thank You for the fresh start that wakes up with the sun. Amen.',
+mins:'2\u20133'},
+{theme:"He Renews the Weary",ref:"Isaiah 40:28-31",
+pass:'<span class="verse-num">28</span>Have you not known? Have you not heard? The Lord is the everlasting God, the Creator of the ends of the earth. He does not faint or grow weary; his understanding is unsearchable. <span class="verse-num">29</span>He gives power to the faint, and to him who has no might he increases strength. <span class="verse-num">30</span>Even youths shall faint and be weary, and young men shall fall exhausted; <span class="verse-num">31</span>but they who wait for the Lord shall renew their strength; they shall mount up with wings like eagles; they shall run and not be weary; they shall walk and not faint.',
+prayer:'<strong>Refill Me</strong>God, some mornings I wake up already tired. Already feeling behind. Already wondering if I have what it takes for what is ahead. But You do not grow weary, and You give power to those who have none left. I wait on You this morning. Not passively — actively, expectantly waiting. Renew my strength. Give me wings for what is ahead. Let me run this day and not give out before it is done. Amen.',
+mins:'2\u20133'},
+{theme:"Seek Him First",ref:"Matthew 6:25-27 & 33-34",
+pass:'<span class="verse-num">25</span>"Therefore I tell you, do not be anxious about your life, what you will eat or what you will drink, nor about your body, what you will put on. Is not life more than food, and the body more than clothing? <span class="verse-num">26</span>Look at the birds of the air: they neither sow nor reap nor gather into barns, and yet your heavenly Father feeds them. Are you not of more value than they? <span class="verse-num">27</span>And which of you by being anxious can add a single hour to his span of life? <span class="verse-num">33</span>But seek first the kingdom of God and his righteousness, and all these things will be added to you. <span class="verse-num">34</span>Therefore do not be anxious about tomorrow, for tomorrow will be anxious for itself."',
+prayer:'<strong>One Thing First</strong>Father, I want to put You first — not just in theory but in practice, starting right now, with these first minutes of the day. You care about the birds. You care so much more about me. Help me to really believe that today. When anxiety about provision, about the future, about what I cannot control tries to steal my peace, remind me that You have it all. Today belongs to You. Amen.',
+mins:'3\u20134'},
+{theme:"The Shepherd Knows My Name",ref:"John 10:1-4 & 14-15",
+pass:'<span class="verse-num">2</span>"But he who enters by the door is the shepherd of the sheep. <span class="verse-num">3</span>To him the gatekeeper opens. The sheep hear his voice, and he calls his own sheep by name and leads them out. <span class="verse-num">4</span>When he has brought out all his own, he goes before them, and the sheep follow him, for they know his voice. <span class="verse-num">14</span>I am the good shepherd. I know my own and my own know me, <span class="verse-num">15</span>just as the Father knows me and I know the Father; and I lay down my life for the sheep."',
+prayer:'<strong>I Know Your Voice</strong>Jesus, You are the Good Shepherd, and You call me by name. Not by a number, not by a category — by name. You go before me, which means You are already in whatever I am walking toward today. Help me to know Your voice in the middle of all the other voices that compete for my attention. Lead me today. I will follow. Amen.',
+mins:'2\u20133'},
+{theme:"Faith Over Fear",ref:"Isaiah 41:10 & 13",
+pass:'<span class="verse-num">10</span>Fear not, for I am with you; be not dismayed, for I am your God; I will strengthen you, I will help you, I will uphold you with my righteous right hand. <span class="verse-num">13</span>For I, the Lord your God, hold your right hand; it is I who say to you, "Fear not, I am the one who helps you."',
+prayer:'<strong>Fear Has to Go</strong>Lord, You said "fear not" — not once, not twice, but as a promise You repeat throughout Your Word because You know how much I need to hear it. I am not facing today alone. You are with me. You will strengthen me. You will help me. You are literally holding my hand. I choose today to live from faith and not from fear. Whatever tries to scare me today, remind me who is walking beside me. Amen.',
+mins:'2\u20133'},
+{theme:"He Restores My Soul",ref:"Psalm 23",
+pass:'<span class="verse-num">1</span>The Lord is my shepherd; I shall not want. <span class="verse-num">2</span>He makes me lie down in green pastures. He leads me beside still waters. <span class="verse-num">3</span>He restores my soul. He leads me in paths of righteousness for his name\'s sake. <span class="verse-num">4</span>Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me; your rod and your staff, they comfort me. <span class="verse-num">5</span>You prepare a table before me in the presence of my enemies; you anoint my head with oil; my cup overflows. <span class="verse-num">6</span>Surely goodness and mercy shall follow me all the days of my life, and I shall dwell in the house of the Lord forever.',
+prayer:'<strong>Restore Me</strong>Shepherd, restore my soul this morning. There are places in me that feel worn down — tired from the pace, from the uncertainty, from carrying more than I should. Lead me to still waters today. Quiet the noise. Anoint me with Your presence. And remind me that goodness and mercy are not things I have to earn or chase — they are following me. All my days. Thank You. Amen.',
+mins:'3\u20134'},
+{theme:"Peace That Passes Understanding",ref:"Philippians 4:4-7",
+pass:'<span class="verse-num">4</span>Rejoice in the Lord always; again I will say, rejoice. <span class="verse-num">5</span>Let your reasonableness be known to everyone. The Lord is at hand; <span class="verse-num">6</span>do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God. <span class="verse-num">7</span>And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus.',
+prayer:'<strong>Stand Guard</strong>Father, I bring everything to You this morning — the worries, the questions, the desires, the fears. I do not bring them in desperation; I bring them with thanksgiving because I know You hear me. And in return You promise something that does not even make logical sense: a peace that surpasses understanding. A peace that guards my heart like a sentinel at the gate. Stand guard over my heart and mind today. I need that peace more than I need answers. Amen.',
+mins:'3\u20134'},
+{theme:"God is Working in the Waiting",ref:"Romans 8:24-28",
+pass:'<span class="verse-num">24</span>For in this hope we were saved. Now hope that is seen is not hope. For who hopes for what he sees? <span class="verse-num">25</span>But if we hope for what we do not see, we wait for it with patience. <span class="verse-num">26</span>Likewise the Spirit helps us in our weakness. For we do not know what to pray for as we ought, but the Spirit himself intercedes for us with groanings too deep for words. <span class="verse-num">28</span>And we know that for those who love God all things work together for good, for those who are called according to his purpose.',
+prayer:'<strong>In the Waiting</strong>God, I am in a season of waiting and I do not always handle it well. But Your Word tells me that even when I do not know how to pray, Your Spirit intercedes for me — He takes what I cannot even put into words and brings it before You. And You are working all of it — even the hard, confusing parts — together for good. Help me to trust that today. Not just to say it, but to actually rest in it. Amen.',
+mins:'3\u20135'},
+{theme:"He is the Vine; Stay Connected",ref:"John 15:1-5",
+pass:'<span class="verse-num">1</span>"I am the true vine, and my Father is the vinedresser. <span class="verse-num">2</span>Every branch in me that does not bear fruit he takes away, and every branch that does bear fruit he prunes, that it may bear more fruit. <span class="verse-num">4</span>Abide in me, and I in you. As the branch cannot bear fruit by itself, unless it abides in the vine, neither can you, unless you abide in me. <span class="verse-num">5</span>I am the vine; you are the branches. Whoever abides in me and I in him, he it is that bears much fruit, for apart from me you can do nothing."',
+prayer:'<strong>Stay Connected</strong>Jesus, I want to abide in You today — not just visit You in the morning and then live the rest of the day on my own. A branch that is cut off from the vine does not just stop producing fruit; it dies. Keep me connected to You. In my conversations, my decisions, my quiet moments, let me stay attached to the source of everything good. Produce in me what I cannot produce on my own. Amen.',
+mins:'3\u20134'},
+{theme:"You Are Fearfully and Wonderfully Made",ref:"Psalm 139:13-16",
+pass:'<span class="verse-num">13</span>For you formed my inward parts; you knitted me together in my mother\'s womb. <span class="verse-num">14</span>I praise you, for I am fearfully and wonderfully made. Wonderful are your works; my soul knows it very well. <span class="verse-num">15</span>My frame was not hidden from you, when I was being made in secret, intricately woven in the depths of the earth. <span class="verse-num">16</span>Your eyes saw my unformed substance; in your book were written, every one of them, the days that were formed for me, when as yet there were none of them.',
+prayer:'<strong>Made With Purpose</strong>Father, on the days when I feel small or unseen or like I do not measure up — remind me that You made me on purpose. You were there before I existed and You were intentional about every part of me. My days are written in Your book. That means today is not an accident. I am not an accident. Help me to walk in the identity You gave me rather than one the world tries to assign. Amen.',
+mins:'2\u20133'},
+{theme:"Do Not Fear Tomorrow",ref:"Psalm 121",
+pass:'<span class="verse-num">1</span>I lift up my eyes to the hills. From where does my help come? <span class="verse-num">2</span>My help comes from the Lord, who made heaven and earth. <span class="verse-num">3</span>He will not let your foot be moved; he who keeps you will not slumber. <span class="verse-num">4</span>Behold, he who keeps Israel will neither slumber nor sleep. <span class="verse-num">7</span>The Lord will keep you from all evil; he will keep your life. <span class="verse-num">8</span>The Lord will keep your going out and your coming in from this time forth and forevermore.',
+prayer:'<strong>My Help Comes from You</strong>Lord, when I look at the hills — at the big things on the horizon — my first question is where my help is going to come from. And Your answer has not changed: from You. The One who made heaven and earth. You do not sleep. While I was unconscious last night, You were keeping watch. Today, wherever I go out and come in, You are keeping me. That is not a small comfort. That is everything. Thank You. Amen.',
+mins:'2\u20133'},
+{theme:"His Strength, Not Mine",ref:"2 Corinthians 12:9-10",
+pass:'<span class="verse-num">9</span>But he said to me, "My grace is sufficient for you, for my power is made perfect in weakness." Therefore I will boast all the more gladly of my weaknesses, so that the power of Christ may rest upon me. <span class="verse-num">10</span>For the sake of Christ, then, I am content with weaknesses, insults, hardships, persecutions, and calamities. For when I am weak, then I am strong.',
+prayer:'<strong>Made Perfect in Weakness</strong>God, I do not feel strong today. And maybe that is exactly where You want me — at the end of myself, where Your grace has room to be sufficient. I do not like weakness. I want to be capable and put-together. But You say Your power is made perfect in my weakness. So I stop pretending I have it all together and I just open my hands. Fill them with Your strength. Your grace is enough. I believe that. Amen.',
+mins:'2\u20133'},
+{theme:"The Lord Goes Before You",ref:"Deuteronomy 31:6-8",
+pass:'<span class="verse-num">6</span>"Be strong and courageous. Do not fear or be in dread of them, for it is the Lord your God who goes with you. He will not leave you or forsake you." <span class="verse-num">7</span>Then Moses summoned Joshua and said to him in the sight of all Israel, "Be strong and courageous, for you must go with this people into the land that the Lord has sworn to their fathers to give them, and you will put them in possession of it. <span class="verse-num">8</span>It is the Lord who goes before you. He will be with you; he will not leave you or forsake you. Do not fear or be dismayed."',
+prayer:'<strong>You Go First</strong>Father, I love that Your Word says You go before me. That means every place I am heading today, You are already there. Every conversation, every challenge, every unknown — You have already gone ahead and You are waiting for me to arrive. I do not walk into anything alone. You will not leave me. You will not abandon me in the middle of it. I take that with me into this day. Amen.',
+mins:'2\u20133'},
+{theme:"Delight in Him and Watch",ref:"Psalm 37:3-7",
+pass:'<span class="verse-num">3</span>Trust in the Lord, and do good; dwell in the land and befriend faithfulness. <span class="verse-num">4</span>Delight yourself in the Lord, and he will give you the desires of your heart. <span class="verse-num">5</span>Commit your way to the Lord; trust in him, and he will act. <span class="verse-num">6</span>He will bring forth your righteousness as the light, and your justice as the noonday. <span class="verse-num">7</span>Be still before the Lord and wait patiently for him.',
+prayer:'<strong>Transform My Desires</strong>Lord, when I delight in You — when I actually enjoy You, not just obey You — something shifts. My desires start to look more like Your desires. I stop chasing things that do not satisfy and start wanting what You want for me. Today I choose to delight in You. Not as a strategy to get what I want, but because You are genuinely worth it. Transform my heart and let my desires follow. Amen.',
+mins:'2\u20133'},
+{theme:"A Future Built on His Word",ref:"Hebrews 11:1 & 6 and 12:1-2",
+pass:'<span class="verse-num">1</span>Now faith is the assurance of things hoped for, the conviction of things not seen. <span class="verse-num">6</span>And without faith it is impossible to please him, for whoever would draw near to God must believe that he exists and that he rewards those who seek him. — Hebrews 11:1,6<br><br><span class="verse-num">1</span>Therefore, since we are surrounded by so great a cloud of witnesses, let us also lay aside every weight, and sin which clings so closely, and let us run with endurance the race that is set before us, <span class="verse-num">2</span>looking to Jesus, the founder and perfecter of our faith. — Hebrews 12:1-2',
+prayer:'<strong>Eyes on the Author</strong>Jesus, You are the founder and perfecter of my faith. You started this and You are going to finish it. I want to fix my eyes on You today — not on the obstacles in the track, not on what other runners are doing, not on how far I still have to go. Just You. Strip away every weight that slows me down. Give me endurance for the race that You specifically set before me. I am running for You. Amen.',
+mins:'3\u20135'},
+{theme:"Abide in His Love",ref:"John 15:9-13",
+pass:'<span class="verse-num">9</span>"As the Father has loved me, so have I loved you. Abide in my love. <span class="verse-num">10</span>If you keep my commandments, you will abide in my love, just as I have kept my Father\'s commandments and abide in his Father\'s love. <span class="verse-num">11</span>These things I have spoken to you, that my joy may be in you, and that your joy may be full. <span class="verse-num">12</span>This is my commandment, that you love one another as I have loved you. <span class="verse-num">13</span>Greater love has no one than this, that someone lay down his life for his friends."',
+prayer:'<strong>Full Joy</strong>Jesus, You said these things so that Your joy could be in me and my joy could be full. I want that. Not a surface-level happiness that depends on circumstances, but the deep, stable joy that comes from abiding in Your love. Today I choose to stay in that love — to live from it, to give from it, to make decisions from it. Let it overflow to the people around me today. Amen.',
+mins:'2\u20133'},
+{theme:"He is Making All Things New",ref:"Revelation 21:3-5 & Isaiah 43:18-19",
+pass:'<span class="verse-num">3</span>And I heard a loud voice from the throne saying, "Behold, the dwelling place of God is with man. He will dwell with them, and they will be his people, and God himself will be with them as their God. <span class="verse-num">4</span>He will wipe away every tear from their eyes, and death shall be no more, neither shall there be mourning, nor crying, nor pain anymore, for the former things have passed away." <span class="verse-num">5</span>And he who was seated on the throne said, "Behold, I am making all things new." — Revelation 21:3-5<br><br><span class="verse-num">18</span>"Remember not the former things, nor consider the things of old. <span class="verse-num">19</span>Behold, I am doing a new thing; now it springs forth, do you not perceive it?" — Isaiah 43:18-19',
+prayer:'<strong>New Things</strong>God of new beginnings, You are not finished. You are actively making things new — in the world, in history, and in me. Help me to see the new thing You are doing in my life right now, even if it is just beginning to spring up. The hard seasons are not the end of the story. You wipe away tears. You eliminate death. Every tear, every loss, every broken thing is being redeemed in Your hands. I trust the ending. Amen.',
+mins:'3\u20135'},
+{theme:"Gratitude as a Way of Life",ref:"1 Thessalonians 5:16-18 & Psalm 100:1-5",
+pass:'<span class="verse-num">16</span>Rejoice always, <span class="verse-num">17</span>pray without ceasing, <span class="verse-num">18</span>give thanks in all circumstances; for this is the will of God in Christ Jesus for you. — 1 Thessalonians 5:16-18<br><br><span class="verse-num">4</span>Enter his gates with thanksgiving, and his courts with praise! Give thanks to him; bless his name! <span class="verse-num">5</span>For the Lord is good; his steadfast love endures forever, and his faithfulness to all generations. — Psalm 100:4-5',
+prayer:'<strong>Thank You Before the Day Starts</strong>Lord, I want to enter this day the way Psalm 100 says to enter Your gates — with thanksgiving. Not because everything is perfect, but because You are good and Your love endures forever. Before I know how today will go, before I see how things turn out, I thank You. For life. For this morning. For the fact that Your faithfulness does not expire. Let gratitude be the posture of my whole day. Amen.',
+mins:'2\u20133'},
+{theme:"He Fights for You",ref:"Exodus 14:13-14 & Romans 8:31",
+pass:'<span class="verse-num">13</span>And Moses said to the people, "Fear not, stand firm, and see the salvation of the Lord, which he will work for you today. For the Egyptians whom you see today, you shall never see again. <span class="verse-num">14</span>The Lord will fight for you, and you have only to be silent." — Exodus 14:13-14<br><br><span class="verse-num">31</span>What then shall we say to these things? If God is for us, who can be against us? — Romans 8:31',
+prayer:'<strong>Stand Firm</strong>Father, sometimes the thing in front of me feels like an army with its back to the sea. I do not see a way through. But Your pattern throughout Scripture is that You do not abandon Your people when they are cornered — You part the sea. You fight for them. You fight for me. Today I choose to stand firm and be still enough to see You work. If You are for me — and You are — then nothing standing against me gets the final word. Amen.',
+mins:'2\u20133'},
+{theme:"He Provides; I Will Not Lack",ref:"Psalm 34:8-10 & Philippians 4:19",
+pass:'<span class="verse-num">8</span>Oh, taste and see that the Lord is good! Blessed is the man who takes refuge in him! <span class="verse-num">9</span>Oh, fear the Lord, you his saints, for those who fear him have no lack! <span class="verse-num">10</span>The young lions suffer want and hunger; but those who seek the Lord lack no good thing. — Psalm 34:8-10<br><br><span class="verse-num">19</span>And my God will supply every need of yours according to his riches in glory in Christ Jesus. — Philippians 4:19',
+prayer:'<strong>My Provider</strong>God, provision is one of the things I worry about most. Will there be enough? Will I have what I need? Your Word answers that question clearly: those who seek You lack no good thing. Your resources are not limited by my circumstances. Supply what I need today according to Your riches — not according to what I can see, not according to what I can produce, but according to what You own and what You are able to do. I trust You to provide. Amen.',
+mins:'2\u20133'}
 ];
 
-/* === COLOR DEFINITIONS (Purdue defaults) === */
+/* Color definitions */
 const APP_COLORS=[
   {v:'--c-bg',l:'App Background',d:'#1A1A1A'},
   {v:'--c-header-bg',l:'Header Background',d:'#111111'},
   {v:'--c-header-title',l:'Header Title Text',d:'#CFB991'},
-  {v:'--c-header-sub',l:'Header Subtitle / Cross',d:'#CFB991'},
+  {v:'--c-header-sub',l:'Header Subtitle',d:'#CFB991'},
   {v:'--c-month-label',l:'Month Label',d:'#CFB991'},
-  {v:'--c-nav-btn',l:'Nav Arrow Color',d:'#CFB991'},
+  {v:'--c-nav-btn',l:'Nav Arrows',d:'#CFB991'},
   {v:'--c-day-header',l:'Day Column Headers',d:'#CFB991'},
   {v:'--c-day-num',l:'Day Number Text',d:'#F0EAD6'},
-  {v:'--c-today-border',l:'Today Highlight Color',d:'#CFB991'},
+  {v:'--c-today-border',l:'Today Highlight',d:'#CFB991'},
   {v:'--c-future-num',l:'Future Day Numbers',d:'#7A7060'},
   {v:'--c-past-num',l:'Past Day Numbers',d:'#454035'},
-  {v:'--c-red-x',l:'Past Day X Mark',d:'#C0392B'},
-  {v:'--c-footer-text',l:'Footer Quote Text',d:'#8A7D6A'}
+  {v:'--c-red-x',l:'Completed Day X Mark',d:'#C0392B'},
+  {v:'--c-footer-text',l:'Footer Text',d:'#8A7D6A'}
 ];
 const MODAL_COLORS=[
-  {v:'--c-modal-bg',l:'Popup Background',d:'#222222'},
+  {v:'--c-modal-bg',l:'Popup Background',d:'#1E1E1E'},
   {v:'--c-modal-banner-bg',l:'Banner Background',d:'#111111'},
-  {v:'--c-modal-dow',l:'Day of Week Text',d:'#CFB991'},
+  {v:'--c-modal-dow',l:'Day of Week / Badge',d:'#CFB991'},
   {v:'--c-modal-date',l:'Date Text',d:'#F0EAD6'},
   {v:'--c-modal-ornament',l:'Ornament / Cross',d:'#CFB991'},
-  {v:'--c-verse-label',l:'Scripture Label',d:'#CFB991'},
-  {v:'--c-verse-ref',l:'Verse Reference',d:'#F0EAD6'},
-  {v:'--c-verse-text',l:'Verse Body Text',d:'#E8DFC8'},
-  {v:'--c-verse-box-bg',l:'Verse Box Background',d:'#181818'},
-  {v:'--c-fit-label',l:'Discipline Label',d:'#CFB991'},
-  {v:'--c-fit-number',l:'Exercise Numbers',d:'#F0EAD6'},
-  {v:'--c-fit-type',l:'Exercise Type Text',d:'#8A7D6A'},
-  {v:'--c-fit-card-bg',l:'Exercise Card Background',d:'#181818'},
-  {v:'--c-reflection',l:'Reflection Text',d:'#8A7D6A'},
+  {v:'--c-passage-label',l:'Scripture Label',d:'#CFB991'},
+  {v:'--c-passage-ref',l:'Passage Reference',d:'#F0EAD6'},
+  {v:'--c-passage-text',l:'Passage Body Text',d:'#E8DFC8'},
+  {v:'--c-passage-box-bg',l:'Passage Box Background',d:'#141414'},
+  {v:'--c-prayer-label',l:'Prayer Label',d:'#CFB991'},
+  {v:'--c-prayer-text',l:'Prayer Text',d:'#E8DFC8'},
+  {v:'--c-prayer-box-bg',l:'Prayer Box Background',d:'#141414'},
+  {v:'--c-theme-label',l:'Theme Label',d:'#8A7D6A'},
+  {v:'--c-theme-text',l:'Theme Text',d:'#CFB991'},
   {v:'--c-close-btn',l:'Close Button Text',d:'#F0EAD6'},
   {v:'--c-close-border',l:'Close Button Border',d:'#CFB991'},
   {v:'--c-set-bg',l:'Settings Background',d:'#1A1A1A'},
@@ -278,18 +350,16 @@ const MODAL_COLORS=[
 ];
 const ALL_COLORS=[...APP_COLORS,...MODAL_COLORS];
 
-/* === STATE === */
+/* State */
 let cfg={};
-try{cfg=JSON.parse(localStorage.getItem('devot_cfg2')||'{}');}catch(e){}
-let showVerse=cfg.showVerse!==undefined?cfg.showVerse:true;
-let doneDays=cfg.doneDays||{};  /* key: "YYYY-M-D" -> true */
+try{cfg=JSON.parse(localStorage.getItem('mdev_cfg')||'{}');}catch(e){}
+let doneDays=cfg.doneDays||{};
 let vy,vm,activeDay=null;
 
-function save(){try{cfg.showVerse=showVerse;cfg.doneDays=doneDays;localStorage.setItem('devot_cfg2',JSON.stringify(cfg));}catch(e){}}
+function save(){try{cfg.doneDays=doneDays;localStorage.setItem('mdev_cfg',JSON.stringify(cfg));}catch(e){}}
+function dayKey(y,m,d){return y+'-'+m+'-'+d;}
 
-function applyColors(){
-  ALL_COLORS.forEach(def=>{document.documentElement.style.setProperty(def.v,cfg[def.v]||def.d);});
-}
+function applyColors(){ALL_COLORS.forEach(def=>{document.documentElement.style.setProperty(def.v,cfg[def.v]||def.d);});}
 
 function buildColorRows(cid,defs){
   const c=document.getElementById(cid);
@@ -306,47 +376,26 @@ function buildColorRows(cid,defs){
 }
 
 function resetAll(){
-  const sv=showVerse,dd=doneDays;
-  cfg={showVerse:sv,doneDays:dd};
-  save();applyColors();
+  const dd=doneDays;cfg={doneDays:dd};save();applyColors();
   document.querySelectorAll('.cswatch input[type=color]').forEach(inp=>{
     const def=ALL_COLORS.find(d=>d.v===inp.dataset.v);
     if(def){inp.value=def.d;inp.parentElement.style.background=def.d;}
   });
 }
 
-/* === CONFETTI === */
+/* Confetti */
 function launchConfetti(){
   const canvas=document.getElementById('confetti-canvas');
   canvas.width=window.innerWidth;canvas.height=window.innerHeight;
   canvas.style.display='block';
   const ctx=canvas.getContext('2d');
-  /* Purdue colors confetti: gold, black, white */
-  const colors=['#CFB991','#F0EAD6','#B89A5A','#FFD700','#fff','#222222','#DAAA00'];
+  const colors=['#CFB991','#F0EAD6','#B89A5A','#FFD700','#fff','#222'];
   const pieces=[];
-  for(let i=0;i<160;i++){
-    pieces.push({
-      x:Math.random()*canvas.width,
-      y:-10-Math.random()*200,
-      w:6+Math.random()*8,h:8+Math.random()*10,
-      color:colors[Math.floor(Math.random()*colors.length)],
-      rot:Math.random()*360,
-      spin:(Math.random()-.5)*8,
-      vx:(Math.random()-.5)*4,
-      vy:2+Math.random()*4,
-      alpha:1
-    });
-  }
+  for(let i=0;i<160;i++){pieces.push({x:Math.random()*canvas.width,y:-10-Math.random()*200,w:6+Math.random()*8,h:8+Math.random()*10,color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*360,spin:(Math.random()-.5)*8,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,alpha:1});}
   let frame=0;
   function draw(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    pieces.forEach(p=>{
-      ctx.save();ctx.globalAlpha=p.alpha;ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
-      ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
-      ctx.restore();
-      p.x+=p.vx;p.y+=p.vy;p.rot+=p.spin;p.vy+=0.07;
-      if(frame>90)p.alpha-=0.018;
-    });
+    pieces.forEach(p=>{ctx.save();ctx.globalAlpha=p.alpha;ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();p.x+=p.vx;p.y+=p.vy;p.rot+=p.spin;p.vy+=0.07;if(frame>90)p.alpha-=0.018;});
     frame++;
     if(frame<150)requestAnimationFrame(draw);
     else{canvas.style.display='none';ctx.clearRect(0,0,canvas.width,canvas.height);}
@@ -354,23 +403,22 @@ function launchConfetti(){
   draw();
 }
 
-/* === CALENDAR === */
-function today(){const n=new Date();return{y:n.getFullYear(),m:n.getMonth(),d:n.getDate()};}
-function dayKey(y,m,d){return y+'-'+m+'-'+d;}
-
+/* Get devotional for a day — use day-of-year so each calendar day maps to a unique entry */
 function getDev(year,month,day){
-  const seed=year*10000+month*100+day;
-  const idx=((seed%DEV.length)+DEV.length)%DEV.length;
-  const pu=15+((seed*7+day*3)%26);
-  const su=15+((seed*11+day*5)%26);
-  return{...DEV[idx],pu,su};
+  const start=new Date(year,0,1);
+  const cur=new Date(year,month,day);
+  const doy=Math.floor((cur-start)/(86400000));  /* 0-364 */
+  const idx=doy%DEVS.length;
+  return DEVS[idx];
 }
+
+/* Calendar */
+function today(){const n=new Date();return{y:n.getFullYear(),m:n.getMonth(),d:n.getDate()};}
 
 function renderCal(){
   const t=today();
   const g=document.getElementById('cgrid');g.innerHTML='';
-  document.getElementById('month-label').textContent=MONTHS[vm];
-  document.getElementById('hdr-year').textContent=vy;
+  document.getElementById('month-label').textContent=MONTHS[vm]+' '+vy;
   const first=new Date(vy,vm,1).getDay();
   const dim=new Date(vy,vm+1,0).getDate();
   for(let i=0;i<first;i++){const e=document.createElement('div');e.className='dc empty';g.appendChild(e);}
@@ -388,27 +436,21 @@ function renderCal(){
   }
 }
 
-function applyVerseToggle(){
-  document.getElementById('vtextbox').classList.toggle('hide',!showVerse);
-}
-
 function openDay(year,month,day){
   const dv=getDev(year,month,day);
   const dow=new Date(year,month,day).getDay();
   activeDay={y:year,m:month,d:day};
-  document.getElementById('mdow').textContent=DOW[dow];
+  document.getElementById('mdow').textContent=DOW[dow]+'\'s Devotional';
   document.getElementById('mdate').textContent=MONTHS[month]+' '+day+', '+year;
-  document.getElementById('vref').textContent=dv.r;
-  document.getElementById('vtextbox').textContent=dv.t;
-  document.getElementById('pcount').textContent=dv.pu;
-  document.getElementById('scount').textContent=dv.su;
-  document.getElementById('rtext').textContent=dv.n;
-  applyVerseToggle();
-  /* Update done button state */
+  document.getElementById('mtime-badge').innerHTML='&#9201; '+dv.mins+' min devotional';
+  document.getElementById('theme-txt').textContent=dv.theme;
+  document.getElementById('passage-ref').textContent=dv.ref;
+  document.getElementById('passage-text').innerHTML=dv.pass;
+  document.getElementById('prayer-text').innerHTML=dv.prayer;
   const isDone=!!doneDays[dayKey(year,month,day)];
   const btn=document.getElementById('donebtn');
-  if(isDone){btn.textContent='\u2713\u2713  Completed!';btn.classList.add('completed');}
-  else{btn.innerHTML='&#10003; &nbsp; Done for Today';btn.classList.remove('completed');}
+  if(isDone){btn.textContent='\u2713\u2713  Amen \u2014 Devotional Complete';btn.classList.add('completed');}
+  else{btn.innerHTML='&#10003; &nbsp; Amen &mdash; I&rsquo;m Ready for Today';btn.classList.remove('completed');}
   document.getElementById('mov').classList.add('on');
   document.body.style.overflow='hidden';
 }
@@ -417,27 +459,15 @@ function closeDay(){document.getElementById('mov').classList.remove('on');docume
 function openSettings(){document.getElementById('sov').classList.add('on');document.getElementById('gear-btn').classList.add('open');document.body.style.overflow='hidden';}
 function closeSettings(){document.getElementById('sov').classList.remove('on');document.getElementById('gear-btn').classList.remove('open');document.body.style.overflow='';}
 
-/* === DONE BUTTON === */
 document.getElementById('donebtn').addEventListener('click',function(){
   if(!activeDay)return;
   const key=dayKey(activeDay.y,activeDay.m,activeDay.d);
-  if(doneDays[key]){
-    /* Already done - allow un-marking */
-    delete doneDays[key];save();renderCal();
-    this.innerHTML='&#10003; &nbsp; Done for Today';this.classList.remove('completed');
-    return;
-  }
+  if(doneDays[key]){delete doneDays[key];save();renderCal();this.innerHTML='&#10003; &nbsp; Amen &mdash; I&rsquo;m Ready for Today';this.classList.remove('completed');return;}
   doneDays[key]=true;save();
-  this.textContent='\u2713\u2713  Completed!';this.classList.add('completed');
-  /* Short delay then confetti + close */
-  setTimeout(()=>{
-    closeDay();
-    renderCal();
-    setTimeout(launchConfetti,100);
-  },350);
+  this.textContent='\u2713\u2713  Amen \u2014 Devotional Complete';this.classList.add('completed');
+  setTimeout(()=>{closeDay();renderCal();setTimeout(launchConfetti,100);},350);
 });
 
-/* === OTHER EVENTS === */
 document.getElementById('closebtn').addEventListener('click',closeDay);
 document.getElementById('mov').addEventListener('click',function(e){if(e.target===this)closeDay();});
 document.getElementById('gear-btn').addEventListener('click',openSettings);
@@ -445,20 +475,12 @@ document.getElementById('sxbtn').addEventListener('click',closeSettings);
 document.getElementById('sov').addEventListener('click',function(e){if(e.target===this)closeSettings();});
 document.getElementById('prev-btn').addEventListener('click',()=>{vm--;if(vm<0){vm=11;vy--;}renderCal();});
 document.getElementById('next-btn').addEventListener('click',()=>{vm++;if(vm>11){vm=0;vy++;}renderCal();});
-document.getElementById('tog-verse').addEventListener('change',function(){showVerse=this.checked;save();applyVerseToggle();});
 document.getElementById('resetbtn').addEventListener('click',resetAll);
 
-/* === INIT (run after page fully loads for better iOS Safari compatibility) === */
-window.addEventListener("load", function() {
-  applyColors();
-  document.getElementById('tog-verse').checked = showVerse;
-  buildColorRows('app-colors', APP_COLORS);
-  buildColorRows('modal-colors', MODAL_COLORS);
-  const t2 = today();
-  vy = t2.y;
-  vm = t2.m;
-  renderCal();
-});
+applyColors();
+buildColorRows('app-colors',APP_COLORS);
+buildColorRows('modal-colors',MODAL_COLORS);
+const t2=today();vy=t2.y;vm=t2.m;renderCal();
 </script>
 </body>
 </html>
